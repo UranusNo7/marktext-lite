@@ -1368,3 +1368,41 @@ documents, saving all, closing all, and individual close actions.
   this checkout has no physical `.git` directory, so source rollback requires
   the pre-change copies of the six files listed above and a fresh D-drive MSVC
   Release build.
+
+## 2026-08-05 - Task: Clean local caches and publish the public GitHub repository
+
+### What was done
+
+- Removed 21 obsolete `D:\Temp\marktext-lite-*` build and verification
+  directories, releasing 3,579,228,874 bytes (about 3.34 GiB); kept the
+  configuration recovery backup `D:\Temp\marktext-lite-theme-test-20260805`.
+- Initialized the repository on `main`, committed the existing MarkText Lite
+  workspace as `9d80c0af0687227c1c187a3edef72a17811eee08`, and pushed it to the
+  public repository `UranusNo7/marktext-lite`.
+- Verified the dedicated Windows Actions workflow and its
+  `marktext-lite-windows-x64` artifact.
+
+### Testing
+
+- Repository visibility, default branch, remote commit, and clean working tree
+  were verified through GitHub CLI and Git.
+- Staged-file checks found 1,883 files, no staged build directories, no files
+  over 10 MB, and no common private-key or service-token content. Existing
+  upstream whitespace warnings from `git diff --check` were left unchanged.
+- GitHub Actions run `30972872839` completed successfully in 7m40s. The
+  Windows executable was verified at 18,355,200 bytes with SHA-256
+  `4B57E16EBECADCC68054A76D22A9EF642F10FC630A67C2B435067A686775BF57`.
+- The artifact API reports `marktext-lite-windows-x64` as present and not
+  expired; only the configuration recovery backup remains under
+  `D:\Temp\marktext-lite-*`.
+
+### Notes
+
+- `progress.md` - appends this cleanup, publication, and Actions verification
+  record.
+- Repository metadata was initialized in `.git`; no application source files
+  were changed in this task.
+- Rollback point: source publication commit
+  `9d80c0af0687227c1c187a3edef72a17811eee08`; revert this task's follow-up
+  record commit if needed. The removed temporary caches were intentionally
+  deleted and are not part of the repository.
