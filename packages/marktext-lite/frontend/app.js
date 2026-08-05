@@ -21,8 +21,8 @@ import {
   generateGithubSlug,
   zhCN
 } from '@muyajs/core'
-import academicExportTheme from '../../desktop/src/renderer/src/assets/themes/export/academic.theme.css?inline'
-import liberExportTheme from '../../desktop/src/renderer/src/assets/themes/export/liber.theme.css?inline'
+import academicExportTheme from './themes/export/academic.theme.css?inline'
+import liberExportTheme from './themes/export/liber.theme.css?inline'
 import CodeMirror from 'codemirror/lib/codemirror'
 import 'codemirror/addon/edit/closebrackets'
 import 'codemirror/addon/edit/continuelist'

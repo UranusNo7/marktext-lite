@@ -1451,3 +1451,47 @@ documents, saving all, closing all, and individual close actions.
 - Rollback point: code commit
   `fd8828013bd8a3b950b5e9677ed397c57e82b021`; revert the follow-up record
   commit if only the progress entry needs to be removed.
+
+## 2026-08-05 - Task: Keep only the MarkText Lite source tree
+
+### What was done
+
+- Removed the obsolete Electron desktop package, website package, legacy
+  `packages/muyajs` package, Electron-only scripts/configuration, and unrelated
+  CI/editor configuration from the workspace.
+- Retained `packages/marktext-lite` and its active `packages/muya` editor-core
+  dependency, and reduced the root workspace metadata to those packages.
+- Moved the two Lite export themes into the Lite package and updated its
+  frontend reference paths.
+- Rebuilt the Windows Release executable after regenerating the frontend, then
+  removed generated frontend output and Rust intermediates, leaving only the
+  runnable Release executable in the local output directory.
+
+### Testing
+
+- `pnpm install --frozen-lockfile --ignore-scripts --filter marktext-lite...`
+  passed with the reduced workspace lockfile.
+- `pnpm build` passed; Vite transformed 4,001 modules.
+- `cargo build --release --locked --manifest-path
+  packages/marktext-lite/src-tauri/Cargo.toml` passed with the D-drive Visual
+  Studio MSVC environment.
+- Release cleanup verification passed: only
+  `packages/marktext-lite/src-tauri/target/release/marktext-lite.exe` remains;
+  `packages/marktext-lite/frontend/dist` is absent. The executable is
+  18,343,936 bytes with SHA-256
+  `14563FF76063557528586C9B07117E5B5B5BC22132D675109192AC8B1325C3F1`.
+
+### Notes
+
+- Removed source groups: `.github` Electron/website workflows and templates,
+  `packages/desktop`, `packages/website`, `packages/muyajs`, and the root
+  Electron-only scripts/configuration.
+- Retained source groups: `packages/marktext-lite`, `packages/muya`, Lite
+  documentation, the Lite workflow, root workspace metadata, and licenses.
+- `packages/marktext-lite/frontend/themes/export/academic.theme.css` and
+  `packages/marktext-lite/frontend/themes/export/liber.theme.css` - keep the
+  export themes required by Lite.
+- `progress.md` - appends this cleanup and verification record.
+- Rollback point: restore commit
+  `fd8828013bd8a3b950b5e9677ed397c57e82b021` before this cleanup; the local
+  generated executable can be rebuilt from the retained source tree.

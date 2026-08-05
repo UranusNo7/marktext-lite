@@ -2,8 +2,7 @@
 
 MarkText Lite is a Windows-only Markdown editor built with Rust, Tauri 2, and
 the Windows WebView2 runtime. It does not package Electron or a private
-Chromium runtime. The existing Electron MarkText application remains under
-packages/desktop.
+Chromium runtime.
 
 ## Current scope
 
@@ -147,8 +146,7 @@ File operations from the sidebar use the same root boundary, reject path
 traversal and symlinks, and require a frontend confirmation before moving an
 entry to the Windows Recycle Bin.
 
-The original Electron desktop package under `packages/desktop` is unchanged.
-Lite reuses the repository's TypeScript `@muyajs/core` engine through a Vite
+Lite uses the repository's TypeScript `@muyajs/core` engine through a Vite
 frontend, while Rust/Tauri continues to own the Windows window and filesystem
 boundary. Local image insertion is handled at the Rust/Tauri filesystem
 boundary. The default image directory is the application configuration
@@ -202,7 +200,7 @@ packages/marktext-lite/src-tauri/target/release/marktext-lite.exe.
 To open an existing Markdown file:
 
 ~~~powershell
-packages\marktext-lite\src-tauri\target\release\marktext-lite.exe docs\i18n\README-zh_cn.md
+packages\marktext-lite\src-tauri\target\release\marktext-lite.exe path\to\document.md
 ~~~
 
 ## GitHub Actions
