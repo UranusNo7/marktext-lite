@@ -13,40 +13,9 @@
     <div class="app-shell">
       <header class="toolbar">
         <div class="toolbar-group toolbar-group--start">
-          <button
-            type="button"
-            data-menu-toggle
-            class="menu-button icon-button"
-            title="应用菜单"
-            aria-label="应用菜单"
-            aria-controls="app-menu"
-            aria-expanded="false"
-          >☰</button>
           <div class="brand">MarkText Lite</div>
-          <span class="toolbar-divider" aria-hidden="true"></span>
-          <button data-action="new" title="Ctrl+T">新建标签</button>
-          <button data-action="new-window" title="Ctrl+N">新窗口</button>
-          <button data-action="open" title="Ctrl+O">打开</button>
-          <button data-action="save" title="Ctrl+S">保存</button>
-          <button data-action="undo" title="Ctrl+Z">撤销</button>
-          <button data-action="redo" title="Ctrl+Y">重做</button>
         </div>
         <div id="toolbar-document-title" class="toolbar-title" title="未命名文档">未命名.md</div>
-        <div class="toolbar-group toolbar-group--right">
-          <div class="mode-switcher" role="group" aria-label="编辑模式">
-            <button data-mode="edit" title="显示 Markdown 源码">代码</button>
-            <button data-mode="split">分栏</button>
-            <button data-mode="preview" class="is-active">预览</button>
-          </div>
-          <button data-action="toggle-sidebar">文件</button>
-          <button data-action="find" title="Ctrl+F / Ctrl+R">搜索</button>
-          <div class="zoom-cluster" aria-label="界面缩放">
-            <button data-action="zoom-out" class="zoom-button" title="缩小">−</button>
-            <button data-action="zoom-reset" class="zoom-value" title="恢复 100%" id="zoom-value">100%</button>
-            <button data-action="zoom-in" class="zoom-button" title="放大">+</button>
-          </div>
-          <button data-action="settings">设置</button>
-        </div>
       </header>
 
       <nav id="app-menu" class="app-menu" aria-label="应用菜单" hidden>
@@ -152,7 +121,7 @@
         </section>
       </nav>
 
-      <div id="format-toolbar" class="format-toolbar" aria-label="格式工具栏">
+      <div id="format-toolbar" class="format-toolbar" aria-label="格式工具栏" hidden>
         <button type="button" data-format="strong" title="粗体 Ctrl+B">粗体</button>
         <button type="button" data-format="em" title="斜体 Ctrl+I">斜体</button>
         <button type="button" data-format="u" title="下划线 Ctrl+U">下划线</button>
