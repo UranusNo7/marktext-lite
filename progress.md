@@ -1495,3 +1495,33 @@ documents, saving all, closing all, and individual close actions.
 - Rollback point: restore commit
   `fd8828013bd8a3b950b5e9677ed397c57e82b021` before this cleanup; the local
   generated executable can be rebuilt from the retained source tree.
+
+## 2026-08-05 - Task: Verify the Lite-only public Actions build
+
+### What was done
+
+- Pushed the Lite-only cleanup as commit `bb5393b3ec6049f4075e3854db36d257ca549127`
+  to the public `UranusNo7/marktext-lite` repository.
+- Confirmed the dedicated Windows workflow built and uploaded the executable
+  artifact for the exact cleanup commit.
+
+### Testing
+
+- GitHub Actions run `30978056187` completed successfully in 6m49s; frontend
+  installation/build, Rust Release compilation, executable verification, and
+  artifact upload all passed.
+- The runner executable was 18,354,688 bytes with SHA-256
+  `58FBA474BCB89EED89799E61D20FEF4843FF65962FB48CCAE4EE45A345780DBA`.
+- Artifact `marktext-lite-windows-x64` was uploaded successfully with ID
+  `8919153731`; its artifact ZIP digest is
+  `e45b3c74d284803ca42c219162c2229d53fa2baa94e70562b50e3cbce7896046` and
+  retention is 14 days.
+
+### Notes
+
+- `.github/workflows/marktext-lite.yml` - remains the only build workflow and
+  publishes the Windows x64 executable artifact.
+- `progress.md` - appends the remote Actions verification record.
+- Rollback point: the source cleanup commit is
+  `bb5393b3ec6049f4075e3854db36d257ca549127`; the prior source state is
+  `fd8828013bd8a3b950b5e9677ed397c57e82b021`.
