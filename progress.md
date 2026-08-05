@@ -1406,3 +1406,48 @@ documents, saving all, closing all, and individual close actions.
   `9d80c0af0687227c1c187a3edef72a17811eee08`; revert this task's follow-up
   record commit if needed. The removed temporary caches were intentionally
   deleted and are not part of the repository.
+
+## 2026-08-05 - Task: Match MarkText menu layout and remove the Windows console
+
+### What was done
+
+- Added the release-only Windows GUI subsystem declaration to the Rust entry
+  point so launching `marktext-lite.exe` does not create a console window.
+- Removed duplicate top-toolbar actions and the visible format toolbar; the
+  existing Tauri native File, Edit, Paragraph, Format, Window, Theme, View,
+  and Help menus are now the primary command surface, matching MarkText's
+  menu-oriented layout. The document title remains in the compact header.
+- Updated `docs/marktext-lite.md` to describe the native-menu layout and pushed
+  the implementation as commit `fd8828013bd8a3b950b5e9677ed397c57e82b021`.
+
+### Testing
+
+- `node --check packages/marktext-lite/frontend/app.js` passed.
+- `cargo fmt --manifest-path packages/marktext-lite/src-tauri/Cargo.toml
+  -- --check` passed.
+- `pnpm --dir packages/marktext-lite build` passed with 4,001 modules
+  transformed; only the existing large-chunk warning was reported.
+- `cargo build --release --locked` passed with the D-drive MSVC toolchain.
+  `cargo test --locked` passed: 17 tests, 0 failures.
+- The local release executable reported PE subsystem `2 / WINDOWS_GUI`; a
+  direct startup test found zero `conhost.exe` children and exited cleanly.
+- Build-cache cleanup passed: `frontend/dist` and `src-tauri/target/debug`
+  were removed, and `src-tauri/target/release` retains only
+  `marktext-lite.exe`.
+- GitHub Actions run `30973904905` completed successfully in 7m25s for commit
+  `fd8828013bd8a3b950b5e9677ed397c57e82b021`. Its executable was verified at
+  18,354,688 bytes with SHA-256
+  `ACDA0674FF9B5A92FB814C4E03522B3ADD1E68ABF9BDD0AE95C1C81611964C5E`.
+  The non-expired `marktext-lite-windows-x64` artifact is available.
+
+### Notes
+
+- `packages/marktext-lite/src-tauri/src/main.rs` - suppresses the release
+  console subsystem on Windows.
+- `packages/marktext-lite/frontend/index.html` - removes duplicate toolbar
+  commands and hides the format toolbar in favor of the native menu.
+- `docs/marktext-lite.md` - documents the menu-oriented shell layout.
+- `progress.md` - appends this implementation and verification record.
+- Rollback point: code commit
+  `fd8828013bd8a3b950b5e9677ed397c57e82b021`; revert the follow-up record
+  commit if only the progress entry needs to be removed.
