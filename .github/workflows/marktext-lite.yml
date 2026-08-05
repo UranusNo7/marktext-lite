@@ -1,0 +1,72 @@
+name: MarkText Lite Windows
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'packages/marktext-lite/**'
+      - 'packages/muya/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/marktext-lite.yml'
+  push:
+    paths:
+      - 'packages/marktext-lite/**'
+      - 'packages/muya/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/marktext-lite.yml'
+
+concurrency:
+  group: marktext-lite-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    name: Build Windows x64
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust MSVC toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4.4.0
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: '22.21.1'
+          cache: pnpm
+
+      - name: Install frontend dependencies
+        shell: bash
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter marktext-lite...
+
+      - name: Build Lite frontend
+        run: pnpm --dir packages/marktext-lite build
+
+      - name: Build MarkText Lite
+        run: cargo build --release --locked --manifest-path packages/marktext-lite/src-tauri/Cargo.toml
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path 'packages/marktext-lite/src-tauri/target/release/marktext-lite.exe'
+          $hash = Get-FileHash $exe.Path -Algorithm SHA256
+          Write-Host "Path: $($exe.Path)"
+          Write-Host "Size: $((Get-Item $exe.Path).Length) bytes"
+          Write-Host "SHA256: $($hash.Hash)"
+
+      - name: Upload executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: marktext-lite-windows-x64
+          path: packages/marktext-lite/src-tauri/target/release/marktext-lite.exe
+          if-no-files-found: error
+          retention-days: 14

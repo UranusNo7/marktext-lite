@@ -1,0 +1,17 @@
+{
+  "name": "marktext-lite",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@muyajs/core": "workspace:*",
+    "codemirror": "^5.65.21"
+  },
+  "devDependencies": {
+    "vite": "^7.3.5"
+  }
+}
